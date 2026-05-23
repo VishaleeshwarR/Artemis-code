@@ -17,6 +17,20 @@ def start_background_process(command):
     """Start a long-running background process (e.g. server)."""
     import os
     cwd = _workspace.get_cwd() if _workspace else os.getcwd()
+    
+    # Handle 'cd X && rest' pattern inside background processes
+    if _workspace:
+        cd_path, remaining = _workspace.parse_cd_command(command)
+        if cd_path:
+            result = _workspace.change_dir(cd_path)
+            if "error" in result:
+                return result
+            cwd = _workspace.get_cwd()
+            if remaining:
+                command = remaining
+            else:
+                return {"status": "success", "message": f"Changed directory to {cwd}"}
+                
     return start_process(command, cwd)
 
 
