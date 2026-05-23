@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+workspace/
+sessions/
+cache/
+logs/
+memory/knowledge.json
